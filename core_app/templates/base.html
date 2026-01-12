@@ -1,0 +1,39 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/post.css' %}">
+</head>
+<style>
+    header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+</style>
+<body>
+    <header>
+        <a href="{% url 'post_list' %}">GoidaZVOn</a>
+        <div>
+            {% if user.is_authenticated %}
+            <p>Hi, {{ user.username }}!</p>
+            <a href="{% url 'create_post_view' %}">Create post</a>
+            <a href="{% url 'logout_view' %}">Logout</a>
+            {% else %}
+            <a href="{% url 'register_view' %}">Sign Up</a>
+            <a href="{% url 'login_view' %}">Login</a>
+            {% endif %}
+        </div>
+    </header>
+
+    {% block content %}
+    {% endblock %}
+
+    <footer>
+        &copy; 2025-2026. GoidaZVOn
+    </footer>
+</body>
+</html>
